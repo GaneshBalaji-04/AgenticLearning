@@ -1,0 +1,14 @@
+Deterministic AI workflows:
+
+1. Prompt Chaining - Output of one LLM call directly becomes the input to the next step in a linear pipeline. Best for -> Multistep transformations with strict dependencies.
+2. Routing - Initial Classification step which analyses the incoming request and routes it to a specialized tool or submodel. Best for -> Categorising diverse user inputs.
+3. Parallelization -
+	i] Sectioning - Large task is split into independent sub tasks running in parallel with output merged at the end (Parallelly running Security, Performance, and Readability reviews in the code)
+	ii] Voting - Multiple models or temperatures evaluate the same prompt, and an aggregation step selects the best response via majority consensus or scoring.
+
+
+Dynamic Patterns:
+
+4. Evaluator-Optimizer (Reflection and Feedback Loop) - Initial generator LLM produces an artifact, a separate evaluator (same model in critique mode (mode where the model acts as reviewer to evaluate, refine and correct the output)) evaluates the output. This loop continues until the desired quality is achieved. Requirement: Strict exit condition or retry limit to avoid infinite loops. 
+5. Orchestrator-Workers - Central lead agent plans the execution, creates subtasks, delegates them to specialized worker agents or tools and aggregates their results.
+6. ReAct and Tool Use - Model enters a cycle of Thought (Reasoning about what to do next) -> Action -> Observation (Analysing the tool output) until the objective is reached. 
