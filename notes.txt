@@ -12,3 +12,10 @@ Dynamic Patterns:
 4. Evaluator-Optimizer (Reflection and Feedback Loop) - Initial generator LLM produces an artifact, a separate evaluator (same model in critique mode (mode where the model acts as reviewer to evaluate, refine and correct the output)) evaluates the output. This loop continues until the desired quality is achieved. Requirement: Strict exit condition or retry limit to avoid infinite loops. 
 5. Orchestrator-Workers - Central lead agent plans the execution, creates subtasks, delegates them to specialized worker agents or tools and aggregates their results.
 6. ReAct and Tool Use - Model enters a cycle of Thought (Reasoning about what to do next) -> Action -> Observation (Analysing the tool output) until the objective is reached. 
+
+We are going to learn asyncio to enable concurrent programming. 
+
+Module name: asyncio
+Language: python
+
+Event loop - Programming construct that monitors the queue continuously for pending events or messages 
